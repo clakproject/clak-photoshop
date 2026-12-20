@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            color: var(--uxp-host-text-color);
+            background-color: var(--uxp-host-background-color);
+            font-size: var(--uxp-host-font-size);
+            padding: 8px 12px;
+            margin: 0;
+        }
+        .title { display: flex; flex-direction: row; align-items: center; margin-bottom: 4px; }
+        .dot { width: 8px; height: 8px; border-radius: 4px; margin-right: 8px; background-color: #8a8a8a; }
+        .dot.on { background-color: #2f9e5a; }
+        .dot.busy { background-color: #2f5bea; }
+        .dot.waiting { background-color: #d9a22b; }
+        .dot.problem { background-color: #d2473a; }
+        #status { margin: 4px 0 8px 0; }
+        .document { margin: 0 0 8px 0; padding: 6px 8px; border-radius: 4px; border: 1px solid var(--uxp-host-border-color); }
+        .document .name { font-weight: bold; }
+        .document .command { font-family: Menlo, Consolas, monospace; }
+        .document .detail { color: var(--uxp-host-text-color-secondary); }
+        .row { display: flex; flex-direction: row; flex-wrap: wrap; margin: 4px 0; }
+        .row > * { margin: 0 6px 6px 0; }
+        #note { color: var(--uxp-host-text-color-secondary); min-height: 16px; }
+    </style>
+</head>
+<body>
+    <div class="title">
+        <div id="dot" class="dot"></div>
+        <sp-heading size="XXS">Clak</sp-heading>
+    </div>
+    <sp-body size="S" id="status">Starting…</sp-body>
+    <div id="details" class="document"></div>
+    <div class="row">
+        <sp-button id="connect" variant="cta" size="s">Connect to Clak</sp-button>
+        <sp-button id="disconnect" variant="secondary" size="s">Disconnect</sp-button>
+    </div>
+    <div class="row">
+        <sp-action-button id="copy" size="s">Copy clak command</sp-action-button>
+    </div>
+    <sp-checkbox id="startup" size="s">Connect when Photoshop starts</sp-checkbox>
+    <sp-detail id="note"></sp-detail>
+    <script src="main.js"></script>
+</body>
+</html>
